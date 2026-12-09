@@ -78,11 +78,19 @@
 -   **The fix:** I pulled the latest main branch to my computer, merged it into my branch, fixed the conflicts locally, and pushed.
 -   **Did it work?** Yes, the PR was merged.
 
-### Treasury Map Questions
 
-1. **What is the purpose of a Pull Request?**
-   A Pull Request is a way to propose changes to a repository. It lets others review your code before it gets merged into the main project.
-2. **How do you resolve a merge conflict?**
-   You open the conflicted file, look at the differences, manually choose which code to keep (or combine both), delete the conflict markers, and commit the resolved file.
-3. **What is the difference between `git fetch` and `git pull`?**
-   `git fetch` downloads the latest changes from the remote but doesn't change your working files. `git pull` downloads the changes AND automatically merges them into your current branch.
+
+### Answers to the questions (Slides 18-19)
+
+1.  **What does the program do?**
+    It reads a recipe from a file, scales the ingredient amounts for a different number of people (from 4 to 6), and saves the new scaled recipe to a new output file.
+2.  **Which file does it read?**
+    It reads the `tolma.txt` file.
+3.  **Which file does it create?**
+    It creates the `tolma_for_6.txt` file.
+4.  **The original recipe is for how many people?**
+    The original recipe is for 4 people (as indicated by the comment in the code and the calculation `PEOPLE / 4`).
+5.  **What would you change to cook for 10 people?**
+    I would change the `PEOPLE = 6` variable to `PEOPLE = 10`. The calculation `PEOPLE / 4` will then automatically scale the recipe for 10 people.
+6.  **What happens if tolma.txt is missing?**
+    The program will crash and throw a `FileNotFoundError` when it tries to open the file to read the recipe.
