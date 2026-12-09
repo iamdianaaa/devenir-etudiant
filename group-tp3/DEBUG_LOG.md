@@ -86,7 +86,7 @@ Note: I used khapama.txt and gata.txt instead of tolma.txt and lavash.txt, in a 
 
 ####  [SSH asked for a passphrase for an old key]
 
--   **When and where:** 
+-  
 -   **What happened:**(I made a new SSH key (`id_ed25519`) and added it to GitHub. When I ran `ssh -T git@github.com`, it asked `Enter passphrase for key '/Users/Msargsyan/.ssh/id_rsa'`, an old key that I don't remember a passphrase for.
 -   **My guess:** SSH was trying my old key first instead of the new one.
 -   **How I checked:** The message named `id_rsa`, but the key I added to GitHub was `id_ed25519`. When I pressed Enter without a passphrase, SSH skipped the old key and connected with the new one.
