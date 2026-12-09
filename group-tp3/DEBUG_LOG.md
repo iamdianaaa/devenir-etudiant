@@ -86,12 +86,12 @@ Note: I used khapama.txt and gata.txt instead of tolma.txt and lavash.txt, in a 
 
 ####  [SSH asked for a passphrase for an old key]
 
--  
--   **What happened:**(I made a new SSH key (`id_ed25519`) and added it to GitHub. When I ran `ssh -T git@github.com`, it asked `Enter passphrase for key '/Users/Msargsyan/.ssh/id_rsa'`, an old key that I don't remember a passphrase for.
+-  **When and where:** On December 4, 2026, at home on my MacBook, while setting up SSH to clone the devenir-etudiant repository for this assignment.
+-   **What happened:** I made a new SSH key (`id_ed25519`) and added it to GitHub. When I ran `ssh -T git@github.com`, it asked `Enter passphrase for key '/Users/Miasargsyan/.ssh/id_rsa'`, an old key that I don't remember a passphrase for.
 -   **My guess:** SSH was trying my old key first instead of the new one.
 -   **How I checked:** The message named `id_rsa`, but the key I added to GitHub was `id_ed25519`. When I pressed Enter without a passphrase, SSH skipped the old key and connected with the new one.
 
--   **The fix:** I told SSH to use the new key for GitHub by adding this to 
+-   **The fix:** I told SSH to use the new key for GitHub by adding this to the file ~/.ssh/config: Host github.com, IdentityFile ~/.ssh/id_ed25519 and IdentitiesOnly yes.
 -   **Did it work?** Yes. GitHub said "Hi SargsyanMelani! You've successfully authenticated", and `git clone` worked.
 
 ### Treasure Map answers
