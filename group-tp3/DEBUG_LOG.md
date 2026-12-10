@@ -1,96 +1,76 @@
-
 ## Iveta Ohanyan
-
 ### From Session 5
 
-#### 1. Git says "not a git repository"
+#### 1. `git status` says "not a git repository"
+- **What happened:** I ran `cd ..` and then `git status`, and it gave `fatal: not a git repository`.
+- **My guess:** I left the `bughunt` folder by mistake.
+- **How I checked:** I ran `pwd`.
+- **The fix:** I went back into `bughunt` with `cd bughunt` and ran `git status` again.
+- **Did it work?** Yes, it worked.
 
--   **What happened:** I tried to run git status but got an error saying it's not a git repository.
--   **My guess:** I was in the wrong folder, or I forgot to initialize git.
--   **How I checked:** I looked at the folder path in the terminal.
--   **The fix:** I ran git init to create a new repository.
--   **Did it work?** Yes, the error went away.
+#### 2. cat tolmaa.txt
+- **What happened:** `cat tolmaa.txt` said no such file or directory.
+- **My guess:** Extra `a` in the file name.
+- **How I checked:** Looked at the file name from before (`tolma.txt`).
+- **The fix:** Ran `cat tolma.txt`.
+- **Did it work?** Yes, I saw the recipe text.
 
-#### 2. Permission denied (publickey)
+#### 3. `lavash.txt` was not included in the commit
+- **What happened:** I created `lavash.txt` and ran `git commit -m "Add lavash"`, but the file wasn't committed.
+- **My guess:** I forgot to stage the new file with `git add` first.
+- **How I checked:** I checked `git status` and saw `lavash.txt` was untracked.
+- **The fix:** I ran `git add lavash.txt` and then `git commit -m "Add lavash"`.
+- **Did it work?** Yes, Git committed `lavash.txt`.
 
--   **What happened:** I couldn't push my code because of a publickey error.
--   **My guess:** My computer didn't have the right SSH key set up for GitHub.
--   **How I checked:** I tried ssh -T git@github.com and it failed.
--   **The fix:** I generated a new SSH key and added it to my GitHub account.
--   **Did it work?** Yes, I can push now.
+#### 4. `git switch desert` didn't work
+- **What happened:** I tried to switch to the `desert` branch, and Git gave an error.
+- **My guess:** There is a typo (`desert` instead of `dessert`), and the `dessert` branch wasn't created yet.
+- **How I checked:** I looked at the prompt (`master`) and checked the branch name in the instructions.
+- **The fix:** I created and switched to the branch with `git switch -c dessert`.
+- **Did it work?** Yes, the terminal switched to `(dessert)`.
 
-#### 3. Git merge conflict
+#### 5. Python gives `NameError` for `totl`
+- **What happened:** The average program stopped on line 3 with `NameError: name 'totl' is not defined`.
+- **My guess:** `totl` is a typo — the variable defined above is called `total`.
+- **How I checked:** Compare the variable names on the two lines.
+- **The fix:** I changed `totl` to `total` on line 3.
+- **Did it work?** Yes, it calculated and printed the average.
 
--   **What happened:** I tried to pull changes, but git said there was a merge conflict.
--   **My guess:** Someone else changed the same line of code that I changed.
--   **How I checked:** I opened the file and saw the <<<<<<< and >>>>>>> markers.
--   **The fix:** I manually edited the file to keep the correct code and removed the markers. Then I did git add and git commit.
--   **Did it work?** Yes, the conflict was resolved.
+#### 6. The price printed `500500500` instead of `1500`
+- **What happened:** The code ran without errors, but printed `Total: 500500500` instead of `1500`.
+- **My guess:** `price = "500"` has quotes around it, so Python treats it as text and repeats it three times.
+- **How I checked:** I looked at line 1 and saw `"500"` in quotes.
+- **The fix:** I removed the quotes (`price = 500`) so Python multiplies it as a number.
+- **Did it work?** Yes, it printed `Total: 1500`.
 
-#### 4. Uncommitted changes error
+#### 7. Python can't find `recipe.txt`
+- **What happened:** Line 1 gave `FileNotFoundError` when trying to open `recipe.txt`.
+- **My guess:** The file in the folder has a slightly different name.
+- **How I checked:** I checked the folder contents on the slide and saw `recipes.txt` (with an `s`).
+- **The fix:** I changed `"recipe.txt"` to `"recipes.txt"` in `open()`.
+- **Did it work?** Yes, it should read the file.
 
--   **What happened:** I tried to switch branches, but git wouldn't let me.
--   **My guess:** I had unsaved changes in my working directory.
--   **How I checked:** I ran git status and saw red files.
--   **The fix:** I committed my changes or used git stash to save them temporarily.
--   **Did it work?** Yes, I could switch branches.
-
-#### 5. SyntaxError: invalid syntax
-
--   **What happened:** My Python code wouldn't run and gave a SyntaxError.
--   **My guess:** I forgot a colon : at the end of a statement or a loop.
--   **How I checked:** I looked at the error message.
--   **The fix:** I added the missing colon.
--   **Did it work?** Yes, the code ran.
-
-#### 6. IndentationError
-
--   **What happened:** Python complained about unexpected indent.
--   **My guess:** I used spaces in one line and a tab in another.
--   **How I checked:** I turned on "Render Whitespace" in VS Code to see the spaces.
--   **The fix:** I fixed the indentation to be consistent (all spaces).
--   **Did it work?** Yes.
-
-#### 7. NameError: name is not defined
-
--   **What happened:** I tried to print a variable, but Python didn't know what it was.
--   **My guess:** I made a typo in the variable name or forgot to define it.
--   **How I checked:** I searched for the variable name in my code.
--   **The fix:** I fixed the typo in the variable name.
--   **Did it work?** Yes.
-
-#### 8. ModuleNotFoundError (import pandas)
-
--   **What happened:** I tried to import a library like pandas, but it failed.
--   **My guess:** The library wasn't installed in my current Python environment.
--   **How I checked:** I looked at the packages installed.
--   **The fix:** I ran pip install pandas in the terminal.
--   **Did it work?** Yes.
+#### 8. Python gives `IndexError` for `days[3]`
+- **What happened:** `days[3]` gave `IndexError` because there is no item `3`.
+- **My guess:** Python starts counting from `0`, so 3 items are `0`, `1`, and `2`.
+- **How I checked:** I counted the items in `days` and saw it stops at `2`.
+- **The fix:** Change `days[3]` to `days[2]`.
+- **Did it work?** Yes, it got the item with no error.
 
 ### From my own work
 
-#### Pull Request wouldn't merge
+#### 9. Running Git commands outside the project folder
+- **What happened:** I ran `git commit` and `git switch` in Git Bash and got `fatal: not a git repository`.
+- **My guess:** I was still in `~` instead of inside my `bughunt` folder.
+- **How I checked:** I looked at the path in Git Bash and saw `~` instead of `~/bughunt`.
+- **The fix:** I ran `cd bughunt` to go back into the folder, then ran the commands again.
+- **Did it work?** Yes, after that everything worked normal again.
 
--   **When and where:** Creating a PR on GitHub from my branch.
--   **What happened:** I created a PR, but GitHub said "This branch has conflicts that must be resolved".
--   **My guess:** The main branch was updated while I was working on my branch.
--   **How I checked:** I looked at the PR page on GitHub.
--   **The fix:** I pulled the latest main branch to my computer, merged it into my branch, fixed the conflicts locally, and pushed.
--   **Did it work?** Yes, the PR was merged.
+  ### Treasury Map answers
 
-
-
-### Answers to the questions (Slides 18-19)
-
-1.  **What does the program do?**
-    It reads a recipe from a file, scales the ingredient amounts for a different number of people (from 4 to 6), and saves the new scaled recipe to a new output file.
-2.  **Which file does it read?**
-    It reads the `tolma.txt` file.
-3.  **Which file does it create?**
-    It creates the `tolma_for_6.txt` file.
-4.  **The original recipe is for how many people?**
-    The original recipe is for 4 people (as indicated by the comment in the code and the calculation `PEOPLE / 4`).
-5.  **What would you change to cook for 10 people?**
-    I would change the `PEOPLE = 6` variable to `PEOPLE = 10`. The calculation `PEOPLE / 4` will then automatically scale the recipe for 10 people.
-6.  **What happens if tolma.txt is missing?**
-    The program will crash and throw a `FileNotFoundError` when it tries to open the file to read the recipe.
+1. **What does the program do?** It changes the recipe amounts for more or fewer people and saves it to a file.
+2. **Which file does it read?** `tolma.txt`.
+3. **Which file does it create?** `tolma_for_6.txt`.
+4. **The original recipe is for how many people?** Four people.
+5. **What would you change to cook for 10 people?** Change `PEOPLE = 6` to `PEOPLE = 10` 
+6. **What happens if tolma.txt is missing?** Python gives `FileNotFoundError` because the file isn't there.
